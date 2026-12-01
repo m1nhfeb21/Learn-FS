@@ -1,0 +1,60 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateOrderInput {
+  customerName: String!
+  items: [CreateOrderItemInput!]!
+}
+
+input CreateOrderItemInput {
+  productId: Int!
+  quantity: Int!
+}
+
+input CreateProductInput {
+  description: String
+  name: String!
+  price: Float!
+  status: ProductStatus!
+}
+
+type Mutation {
+  createOrder(input: CreateOrderInput!): Order!
+  createProduct(input: CreateProductInput!): Product!
+}
+
+type Order {
+  customerName: String!
+  id: Int!
+  items: [OrderItem!]!
+}
+
+type OrderItem {
+  productId: Int!
+  quantity: Int!
+}
+
+type Product {
+  description: String
+  id: Int!
+  name: String!
+  price: Float!
+  status: ProductStatus!
+}
+
+enum ProductStatus {
+  DISCONTINUED
+  IN_STOCK
+  OUT_OF_STOCK
+}
+
+type Query {
+  getOrders: [Order!]!
+  getProduct(id: Int!): Product
+  getProducts: [Product!]!
+}
+
+type Subscription {
+  productCreated: Product!
+}
